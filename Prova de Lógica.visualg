@@ -1,0 +1,55 @@
+algoritmo "Lanchonete"
+
+var
+  nome : caractere
+  quantidade, i : inteiro
+  valorItem, total, desconto, valorFinal : real
+  entregaGratis : logico
+
+inicio
+
+  escreva("Digite o nome do cliente: ")
+  leia(nome)
+
+  escreva("Digite a quantidade de itens do pedido: ")
+  leia(quantidade)
+
+  total <- 0
+
+  para i de 1 ate quantidade faca
+    escreva("Digite o valor do item ", i, ": R$ ")
+    leia(valorItem)
+
+    total <- total + valorItem
+  fimpara
+
+
+  se total >= 100 entao
+    desconto <- total * 0.10
+  senao
+    desconto <- 0
+  fimse
+
+  valorFinal <- total - desconto
+
+
+  se valorFinal >= 80 entao
+    entregaGratis <- verdadeiro
+  senao
+    entregaGratis <- falso
+  fimse
+
+  escreval("")
+  escreval("===== RESUMO DO PEDIDO =====")
+  escreval("Cliente: ", nome)
+  escreval("Valor total do pedido: R$ ", total:0:2)
+  escreval("Desconto: R$ ", desconto:0:2)
+  escreval("Valor final a pagar: R$ ", valorFinal:0:2)
+
+  se entregaGratis entao
+    escreval("Entrega grátis: SIM")
+  senao
+    escreval("Entrega grátis: NAO")
+  fimse
+
+fimalgoritmo
